@@ -1,0 +1,67 @@
+.pad {
+  display: contents;
+}
+
+.key {
+  position: relative;
+  font-family: 'Press Start 2P', monospace;
+  color: #e6ecf8;
+  background: linear-gradient(180deg, #8d97b0 0%, #707a96 50%, #565f78 100%);
+  border: 2px solid #0b1020;
+  border-radius: 4px;
+  box-shadow:
+    inset 2px 2px 0 #b9c2d8,
+    inset -2px -2px 0 #2c344a,
+    0 4px 0 #0b1020;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 60ms, box-shadow 60ms;
+  min-width: 0;
+  min-height: 0;
+  image-rendering: pixelated;
+}
+
+.key:hover:not(:disabled) { filter: brightness(1.08); }
+
+.key:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0 #b9c2d8,
+    inset -2px -2px 0 #2c344a,
+    0 1px 0 #0b1020;
+}
+
+.key:disabled {
+  color: #5a627a;
+  background: linear-gradient(180deg, #5a637a 0%, #3e4660 100%);
+  cursor: not-allowed;
+  box-shadow:
+    inset 2px 2px 0 #6e7691,
+    inset -2px -2px 0 #1f253a,
+    0 4px 0 #0b1020;
+  opacity: 0.95;
+}
+
+.glyph {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.count {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 11px;
+  color: #1a2238;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.key:disabled .count { color: #2c344a; }
+
+@media (max-width: 720px) {
+  .glyph { font-size: 22px; }
+  .count { font-size: 9px; }
+}

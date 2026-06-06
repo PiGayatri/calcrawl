@@ -1,0 +1,40 @@
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 1.3fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 4px 6px 6px;
+  min-height: 0;
+}
+
+.numbers {
+  display: grid;
+  grid-row: 1 / 4;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: subgrid;
+  gap: 14px;
+  min-height: 0;
+}
+
+.operators {
+  display: grid;
+  grid-row: 1 / 4;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 0;
+}
+
+.actions {
+  display: grid;
+  grid-row: 1 / 4;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1.6fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .calculator { gap: 8px; padding: 2px; }
+  .numbers, .operators, .actions { gap: 8px; }
+}
