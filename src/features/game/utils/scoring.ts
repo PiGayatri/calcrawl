@@ -1,4 +1,4 @@
-import { CLOSE_REWARD_MAX, CLOSE_THRESHOLD, EXACT_REWARD } from '../constants'
+  import { CLOSE_REWARD_MAX, CLOSE_THRESHOLD, EXACT_REWARD } from '../constants'
 import type { Outcome } from '../types'
 
 export function scoreAttempt(result: number, target: number): Outcome {

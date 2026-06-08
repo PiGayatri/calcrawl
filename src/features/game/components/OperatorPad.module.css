@@ -2,121 +2,150 @@
   display: contents;
 }
 
+/* ============================================================
+   OPERATOR KEYS — round burgundy "A-button" style
+   Game Boy A/B buttons: glossy dark magenta domes
+   ============================================================ */
 .key {
   position: relative;
-  font-family: 'Press Start 2P', monospace;
-  color: var(--led-on);
-  background: var(--cyan-dark);
-  border: 2px solid var(--ink-black);
-  border-radius: 0;
-  box-shadow:
-    inset 0 0 0 1px #000,
-    inset 3px 3px 0 0 var(--cyan-mid),
-    inset 4px 4px 0 0 var(--cyan-glow),
-    inset -3px -3px 0 0 #0a2438,
-    inset -4px -4px 0 0 #050811,
-    0 3px 0 #0a1a30,
-    0 5px 0 var(--ink-black);
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  place-self: center;
+
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 60ms steps(2), box-shadow 60ms steps(2);
-  min-width: 0;
-  min-height: 0;
+  overflow: visible;
   image-rendering: pixelated;
-  overflow: hidden;
+  font-family: 'Press Start 2P', monospace;
+  color: var(--gb-shell-hi);
+
+  transition: transform 60ms steps(2);
 }
 
+/* Burgundy rubber dome */
 .key::before {
   content: '';
   position: absolute;
-  top: 5px;
-  left: 5px;
-  right: 5px;
-  height: 4px;
-  background: var(--cyan-soft);
+  inset: 0;
+  background:
+    radial-gradient(circle at 35% 30%,
+      var(--gb-ab-hi) 0%,
+      var(--gb-ab) 50%,
+      var(--gb-ab-lo) 100%);
+  border: 2px solid var(--gb-ab-shadow);
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.22),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px var(--gb-ab-shadow),
+    0 3px 0 var(--gb-ab-shadow),
+    0 5px 6px rgba(0, 0, 0, 0.45);
+  z-index: 0;
   pointer-events: none;
 }
 
-.key:hover:not(:disabled) { filter: brightness(1.12); }
-
-.key:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow:
-    inset 0 0 0 1px #000,
-    inset 3px 3px 0 0 var(--cyan-mid),
-    inset -3px -3px 0 0 #0a2438,
-    0 1px 0 var(--ink-black);
-}
-
-.key:disabled {
-  color: #3e4c66;
-  background: #14213f;
-  cursor: not-allowed;
-  box-shadow:
-    inset 0 0 0 1px #000,
-    inset 2px 2px 0 0 var(--navy-500),
-    inset -2px -2px 0 0 var(--ink-deep),
-    0 3px 0 #0a0f1d,
-    0 5px 0 var(--ink-black);
-}
-
-.key:disabled::before { background: var(--navy-500); }
-
-.glyph {
-  font-size: 34px;
-  line-height: 1;
-  position: relative;
+/* Specular highlight */
+.key::after {
+  content: '';
+  position: absolute;
+  top: 14%;
+  left: 18%;
+  width: 22%;
+  height: 14%;
+  background: rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  pointer-events: none;
   z-index: 1;
-  color: var(--led-on);
-  text-shadow:
-    1px 0 0 var(--cyan-dark),
-    -1px 0 0 var(--cyan-dark),
-    0 1px 0 var(--cyan-dark),
-    0 -1px 0 var(--cyan-dark),
-    2px 2px 0 var(--ink-black);
 }
 
+.key:hover:not(:disabled)::before { filter: brightness(1.10); }
+
+.key:active:not(:disabled)::before {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.2),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px var(--gb-ab-shadow),
+    0 1px 0 var(--gb-ab-shadow);
+}
+.key:active:not(:disabled)::after { transform: translateY(3px); }
+
+.key:disabled { cursor: not-allowed; }
+
+.key:disabled::before {
+  background:
+    radial-gradient(circle at 35% 30%,
+      #6a4a52 0%,
+      #4a2a32 50%,
+      #2a1a22 100%);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.4),
+    0 2px 0 var(--gb-ab-shadow);
+}
+
+.key:disabled .glyph { color: #6a4a52; text-shadow: 1px 1px 0 #000; }
+
+/* ============================================================
+   GLYPH — operator symbol on dome
+   ============================================================ */
+.glyph {
+  position: relative;
+  z-index: 2;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--gb-shell-hi);
+  text-shadow:
+    1px 1px 0 var(--gb-ab-shadow),
+    -1px 0 0 var(--gb-ab-shadow),
+    0 -1px 0 var(--gb-ab-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   COUNT — cost badge, top-right (mimics A/B letter label on GB)
+   ============================================================ */
 .count {
   position: absolute;
-  top: 5px;
-  right: 5px;
-  min-width: 22px;
-  height: 20px;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
   padding: 0 4px;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 10px;
   font-family: 'Press Start 2P', monospace;
-  color: var(--led-on);
-  background: var(--cyan-deep);
-  border: 2px solid var(--ink-black);
-  border-radius: 0;
+  color: var(--gb-shell);
+  background: var(--gb-shell-shadow);
+  border: 2px solid var(--gb-shell-ink);
+  border-radius: 50%;
   box-shadow:
-    inset 1px 1px 0 var(--cyan-glow),
+    inset 1px 1px 0 var(--gb-shell-lo),
     inset -1px -1px 0 #000,
-    inset 0 0 0 2px #051624,
-    0 1px 0 var(--ink-black);
-  text-shadow:
-    1px 0 0 var(--cyan-dark),
-    -1px 0 0 var(--cyan-dark);
-  z-index: 2;
+    0 1px 0 var(--gb-shell-ink);
+  text-shadow: 1px 1px 0 #000;
+  z-index: 3;
   letter-spacing: 0;
   line-height: 1;
 }
 
 .key:disabled .count {
-  color: #3e4c66;
-  background: var(--navy-800);
-  box-shadow:
-    inset 1px 1px 0 var(--navy-500),
-    inset -1px -1px 0 #000,
-    0 1px 0 var(--ink-black);
+  color: #555;
+  background: #1a1a14;
   text-shadow: none;
 }
 
 @media (max-width: 720px) {
-  .glyph { font-size: 24px; }
-  .count { min-width: 16px; height: 14px; font-size: 9px; top: 3px; right: 3px; padding: 0 3px; }
+  .glyph { font-size: 18px; }
+  .count { min-width: 14px; height: 14px; font-size: 8px; padding: 0 2px; }
 }

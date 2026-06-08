@@ -5,41 +5,61 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: 'Press Start 2P', system-ui, sans-serif;
   -webkit-font-smoothing: none;
   font-smooth: never;
   image-rendering: pixelated;
 
-  /* Preserved palette */
-  --ink-black: #03050d;
-  --ink-deep: #050811;
-  --navy-900: #0a1024;
-  --navy-800: #0d1a30;
-  --navy-700: #14213f;
-  --navy-600: #1a2238;
-  --navy-500: #2c3a5e;
-  --steel-900: #1a2030;
-  --steel-700: #353d56;
-  --steel-600: #525c78;
-  --steel-500: #6f7a96;
-  --steel-400: #8d97b0;
-  --steel-300: #9ba6c0;
-  --steel-200: #c2cae0;
-  --steel-100: #d4dbef;
-  --cyan-glow: #6fd6ff;
-  --cyan-soft: #9be8ff;
-  --cyan-mid: #2c8ab8;
-  --cyan-dark: #1c4f6e;
-  --cyan-deep: #0a2438;
+  /* ============ GAME BOY DMG PALETTE ============ */
+  /* Shell — cream/grey plastic */
+  --gb-shell-hi:    #e0e0c4;
+  --gb-shell:       #c4c4a8;
+  --gb-shell-mid:   #a8a890;
+  --gb-shell-lo:    #6b6b50;
+  --gb-shell-shadow:#3a3a28;
+  --gb-shell-ink:   #1a1a10;
+
+  /* LCD — classic 4-shade olive */
+  --gb-lcd-frame:   #1a1a0e;
+  --gb-screen-0:    #9bbc0f; /* lightest */
+  --gb-screen-1:    #8bac0f;
+  --gb-screen-2:    #306230;
+  --gb-screen-3:    #0f380f; /* darkest */
+  --gb-screen-bg:   #b6d04d; /* idle backlight */
+
+  /* A/B buttons — burgundy/magenta */
+  --gb-ab-hi:       #d4607d;
+  --gb-ab:          #a83855;
+  --gb-ab-lo:       #6b1e35;
+  --gb-ab-shadow:   #3a0f1c;
+
+  /* Number/D-pad buttons — dark charcoal rubber */
+  --gb-btn-hi:      #5a5a5a;
+  --gb-btn:         #2a2a2a;
+  --gb-btn-lo:      #1a1a1a;
+  --gb-btn-shadow:  #000000;
+
+  /* START/SELECT pill — grey-purple */
+  --gb-pill-hi:     #8888a0;
+  --gb-pill:        #5c5c78;
+  --gb-pill-lo:     #34344a;
+  --gb-pill-shadow: #16161e;
+
+  /* Power LED red */
+  --gb-led:         #ff3030;
+  --gb-led-glow:    #ff8080;
+
+  /* Coin gold (kept for HUD) */
   --gold-glow: #ffd24a;
   --gold-soft: #fff2a8;
   --gold-deep: #8a5a10;
-  --red-warn: #ff4242;
-  --red-mid: #a82020;
-  --red-deep: #6b0f0f;
-  --led-on: #f4ffff;
-  --led-off: #0d1f33;
+
+  /* Legacy aliases (kept so untouched components don't break) */
+  --ink-black: var(--gb-shell-ink);
+  --ink-deep:  var(--gb-shell-shadow);
+  --led-on:    var(--gb-screen-0);
+  --led-off:   var(--gb-screen-bg);
 }
 
 html,
@@ -49,12 +69,11 @@ body,
   padding: 0;
   width: 100%;
   min-height: 100svh;
-  background-color: #050811;
+  background-color: #1a1a14;
   background-image:
-    repeating-linear-gradient(0deg,  #050811 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(90deg, #050811 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(0deg,  #0a1024 0 4px, #050811 4px 8px);
-  color: #f3f6ff;
+    repeating-linear-gradient(0deg,  #14140e 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, #14140e 0 1px, transparent 1px 6px);
+  color: var(--gb-shell-ink);
   image-rendering: pixelated;
 }
 
@@ -63,6 +82,6 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--cyan-glow);
+  outline: 2px solid var(--gb-ab-hi);
   outline-offset: 2px;
 }

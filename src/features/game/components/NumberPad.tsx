@@ -42,7 +42,9 @@ export function NumberPad({ disabledDigits, onDigit, onDecimal }: NumberPadProps
               className={styles.key}
               onClick={onDecimal}
             >
-              .
+              <span className={styles.cap}>
+                <span className={styles.label}>.</span>
+              </span>
             </button>
           )
         }
@@ -55,7 +57,9 @@ export function NumberPad({ disabledDigits, onDigit, onDecimal }: NumberPadProps
             disabled={disabled}
             onClick={() => onDigit(cell.value!)}
           >
-            {cell.value}
+            <span className={styles.cap}>
+              <span className={styles.label}>{cell.value}</span>
+            </span>
           </button>
         )
       })}

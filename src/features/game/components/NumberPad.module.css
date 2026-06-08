@@ -2,109 +2,148 @@
   display: contents;
 }
 
+/* ============================================================
+   NUMBER KEYS — round dark rubber buttons (Game Boy A/B style)
+   ============================================================ */
 .key {
   position: relative;
   aspect-ratio: 1 / 1;
+  width: 100%;
   max-width: 100%;
   max-height: 100%;
   place-self: center;
-  width: 100%;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 20px;
-  color: var(--led-on);
-  background: var(--steel-500);
-  border: 2px solid var(--ink-black);
-  border-radius: 0;
-  box-shadow:
-    inset 0 0 0 1px #000,
-    inset 3px 3px 0 0 var(--steel-300),
-    inset 4px 4px 0 0 var(--steel-200),
-    inset -3px -3px 0 0 var(--steel-700),
-    inset -4px -4px 0 0 #1a2030,
-    0 3px 0 #1a2238,
-    0 5px 0 var(--ink-black);
-  text-shadow:
-    1px 0 0 var(--ink-black),
-    -1px 0 0 var(--ink-black),
-    0 1px 0 var(--ink-black),
-    0 -1px 0 var(--ink-black),
-    2px 2px 0 var(--ink-black);
+
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
   cursor: pointer;
-  transition: transform 60ms steps(2), box-shadow 60ms steps(2);
+  overflow: visible;
+  image-rendering: pixelated;
+
+  transition: transform 60ms steps(2);
+}
+
+/* The rubber dome face */
+.cap {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 35% 30%,
+      var(--gb-btn-hi) 0%,
+      var(--gb-btn) 45%,
+      var(--gb-btn-lo) 100%);
+  border: 2px solid var(--gb-btn-shadow);
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.18),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px var(--gb-btn-shadow),
+    0 3px 0 var(--gb-btn-shadow),
+    0 5px 6px rgba(0, 0, 0, 0.45);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  min-width: 0;
-  min-height: 0;
-  image-rendering: pixelated;
-  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.key::before {
+/* Specular highlight dot — top-left */
+.cap::before {
   content: '';
   position: absolute;
-  top: 5px;
-  left: 5px;
-  right: 5px;
-  height: 4px;
-  background: var(--steel-100);
+  top: 14%;
+  left: 18%;
+  width: 22%;
+  height: 14%;
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
   pointer-events: none;
 }
 
-.key::after {
-  content: '';
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 2px;
-  height: 2px;
-  background: var(--navy-600);
-  pointer-events: none;
+/* ============================================================
+   LABEL — printed digit
+   ============================================================ */
+.label {
+  position: relative;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--gb-shell);
+  text-shadow:
+    1px 1px 0 var(--gb-btn-shadow),
+    -1px 0 0 var(--gb-btn-shadow),
+    0 -1px 0 var(--gb-btn-shadow);
+  z-index: 2;
 }
 
-.key:hover:not(:disabled) { filter: brightness(1.1); }
+/* ============================================================
+   INTERACTIONS
+   ============================================================ */
+.key:hover:not(:disabled) .cap { filter: brightness(1.10); }
 
-.key:active:not(:disabled) {
-  transform: translateY(4px);
+.key:active:not(:disabled) .cap {
+  transform: translateY(3px);
   box-shadow:
-    inset 0 0 0 1px #000,
-    inset 3px 3px 0 0 var(--steel-300),
-    inset -3px -3px 0 0 var(--steel-700),
-    0 1px 0 var(--ink-black);
+    inset 2px 2px 0 rgba(255, 255, 255, 0.15),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px var(--gb-btn-shadow),
+    0 1px 0 var(--gb-btn-shadow);
 }
 
-.key:disabled {
-  color: #4a5470;
-  background: #353d56;
-  cursor: not-allowed;
+/* ============================================================
+   DISABLED
+   ============================================================ */
+.key:disabled { cursor: not-allowed; }
+
+.key:disabled .cap {
+  background:
+    radial-gradient(circle at 35% 30%,
+      #4a4a4a 0%,
+      #353535 45%,
+      #1f1f1f 100%);
   box-shadow:
-    inset 0 0 0 1px #000,
-    inset 2px 2px 0 0 #4a5470,
-    inset -2px -2px 0 0 #1a2030,
-    0 3px 0 #0a0f1d,
-    0 5px 0 var(--ink-black);
+    inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    0 2px 0 var(--gb-btn-shadow);
 }
 
-.key:disabled::before { background: #4a5470; }
+.key:disabled .label {
+  color: #555;
+  text-shadow: 1px 1px 0 #000;
+}
 
+/* ============================================================
+   BLANK CELL — recessed dark dot (no button)
+   ============================================================ */
 .blank {
   aspect-ratio: 1 / 1;
   max-width: 100%;
   max-height: 100%;
   place-self: center;
   width: 100%;
-  background: var(--ink-deep);
-  border: 2px solid var(--ink-black);
+  background: transparent;
+  border-radius: 50%;
   box-shadow:
-    inset 2px 2px 0 #000,
-    inset -2px -2px 0 var(--navy-500),
-    inset 0 0 0 3px #0a0f1d;
+    inset 0 2px 0 var(--gb-shell-shadow),
+    inset 0 -1px 0 var(--gb-shell-hi);
   min-width: 0;
   min-height: 0;
+  position: relative;
+}
+
+.blank::before {
+  content: '';
+  position: absolute;
+  inset: 25%;
+  background: var(--gb-shell-mid);
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 1px 0 var(--gb-shell-shadow),
+    inset -1px -1px 0 var(--gb-shell-hi);
 }
 
 @media (max-width: 720px) {
-  .key { font-size: 14px; }
-  .key::before { top: 3px; left: 3px; right: 3px; height: 3px; }
+  .label { font-size: 13px; }
 }

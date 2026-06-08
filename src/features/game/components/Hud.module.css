@@ -1,25 +1,28 @@
+/* ============================================================
+   HUD — three small olive LCD readouts mounted in cream chassis
+   ============================================================ */
 .hud {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
   align-items: stretch;
-  padding: 2px 14px 0;
+  padding: 4px 18px 0;
 }
 
 .pill {
   position: relative;
   display: block;
-  height: 56px;
+  height: 54px;
   padding: 0;
-  background: #2c3556;
-  border: 2px solid var(--ink-black);
+  background: var(--gb-lcd-frame);
+  border: 2px solid var(--gb-shell-ink);
+  border-radius: 4px;
   box-shadow:
-    inset 2px 2px 0 var(--steel-200),
-    inset -2px -2px 0 var(--navy-600),
-    inset 0 0 0 4px var(--steel-700),
-    inset 0 0 0 5px var(--navy-600),
-    0 2px 0 #1a2238,
-    0 4px 0 var(--ink-black);
+    inset 1px 1px 0 #000,
+    inset -1px -1px 0 #2a2a18,
+    inset 0 0 0 3px var(--gb-shell-shadow),
+    0 2px 0 var(--gb-shell-lo),
+    0 4px 0 var(--gb-shell-ink);
   font-family: 'Press Start 2P', monospace;
   overflow: hidden;
 }
@@ -28,11 +31,12 @@
   position: absolute;
   width: 4px;
   height: 4px;
-  background: var(--steel-200);
-  border: 1px solid var(--ink-black);
+  background: var(--gb-shell-mid);
+  border: 1px solid var(--gb-shell-ink);
+  border-radius: 50%;
   box-shadow:
-    inset 1px 1px 0 #fff,
-    inset -1px -1px 0 var(--steel-700);
+    inset 1px 1px 0 var(--gb-shell-hi),
+    inset -1px -1px 0 var(--gb-shell-lo);
   z-index: 3;
 }
 
@@ -41,67 +45,61 @@
 .pill > .screw3 { bottom: 3px; left: 3px; }
 .pill > .screw4 { bottom: 3px; right: 3px; }
 
+/* Olive LCD surface */
 .pill::before {
   content: '';
   position: absolute;
-  inset: 18px 10px 8px 10px;
-  background: var(--led-off);
-  border: 2px solid var(--ink-black);
+  inset: 13px 10px 6px 10px;
+  background-color: var(--gb-screen-bg);
   background-image:
-    repeating-linear-gradient(90deg, #050a14 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(0deg,  #050a14 0 1px, transparent 1px 4px);
-  background-size: 4px 4px, 4px 4px;
-  box-shadow:
-    inset 2px 2px 0 #000,
-    inset -2px -2px 0 var(--navy-500);
+    repeating-linear-gradient(0deg,
+      rgba(15, 56, 15, 0.20) 0 1px,
+      transparent 1px 3px),
+    repeating-linear-gradient(90deg,
+      rgba(15, 56, 15, 0.20) 0 1px,
+      transparent 1px 3px),
+    radial-gradient(ellipse at top, var(--gb-screen-0) 0%, var(--gb-screen-1) 100%);
+  border: 1px solid var(--gb-screen-3);
   z-index: 0;
 }
 
 .label {
   position: absolute;
-  top: 5px;
+  top: 4px;
   left: 10px;
   font-size: 6px;
   letter-spacing: 2px;
-  color: var(--steel-400);
-  text-shadow: 1px 1px 0 var(--ink-black);
+  color: var(--gb-shell-mid);
+  text-shadow: 1px 1px 0 #000;
   z-index: 2;
 }
 
 .value {
   position: absolute;
-  inset: 20px 10px 8px 10px;
+  inset: 16px 10px 8px 10px;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: #f4f8ff;
-  font-size: 14px;
+  font-family: 'VT323', monospace;
+  color: var(--gb-screen-3);
+  font-size: 22px;
   letter-spacing: 2px;
   white-space: nowrap;
-  text-shadow:
-    1px 1px 0 var(--ink-black),
-    2px 2px 0 var(--ink-black);
+  text-shadow: 1px 1px 0 var(--gb-screen-2);
 }
 
-.gold .label { color: #b88b1f; }
-.gold .value {
-  color: var(--gold-glow);
-  text-shadow:
-    1px 0 0 var(--gold-deep),
-    -1px 0 0 var(--gold-deep),
-    0 1px 0 var(--gold-deep),
-    0 -1px 0 var(--gold-deep),
-    2px 2px 0 var(--ink-black);
-}
+/* GOLD readout — slight amber tint via coin only */
+.gold .label { color: var(--gold-glow); text-shadow: 1px 1px 0 #000; }
 
 .coin {
   display: inline-block;
   width: 12px;
   height: 12px;
   background: var(--gold-glow);
-  border: 1px solid var(--ink-black);
+  border: 1px solid var(--gb-shell-ink);
+  border-radius: 50%;
   box-shadow:
     inset 1px 1px 0 var(--gold-soft),
     inset -1px -1px 0 var(--gold-deep);
@@ -116,50 +114,23 @@
   display: grid;
   place-items: center;
   font-size: 7px;
+  font-family: 'Press Start 2P', monospace;
   color: var(--gold-deep);
   text-shadow: 1px 1px 0 var(--gold-soft);
 }
 
-.target {
-  background: #1c2c4a;
-  box-shadow:
-    inset 2px 2px 0 var(--cyan-glow),
-    inset -2px -2px 0 var(--ink-black),
-    inset 0 0 0 4px var(--cyan-dark),
-    inset 0 0 0 5px var(--navy-600),
-    0 2px 0 #0a1a30,
-    0 4px 0 var(--ink-black);
-}
+/* TARGET readout — magenta label */
+.target .label { color: var(--gb-ab-hi); text-shadow: 1px 1px 0 #000; }
+.target .value { color: var(--gb-screen-3); }
 
-.target .label {
-  color: var(--cyan-glow);
-  text-shadow: 1px 1px 0 var(--ink-black);
-}
-
-.target .value {
-  color: var(--led-on);
-  text-shadow:
-    1px 0 0 var(--cyan-dark),
-    -1px 0 0 var(--cyan-dark),
-    0 1px 0 var(--cyan-dark),
-    0 -1px 0 var(--cyan-dark),
-    2px 2px 0 var(--ink-black);
-}
-
-.round .label { color: var(--steel-400); }
-.round .value {
-  color: var(--cyan-soft);
-  text-shadow:
-    1px 0 0 var(--cyan-dark),
-    -1px 0 0 var(--cyan-dark),
-    0 1px 0 var(--cyan-dark),
-    0 -1px 0 var(--cyan-dark),
-    2px 2px 0 var(--ink-black);
-}
+/* ROUND readout — neutral */
+.round .label { color: var(--gb-shell-mid); }
+.round .value { color: var(--gb-screen-3); }
 
 @media (max-width: 720px) {
   .hud { gap: 6px; padding: 0 8px; }
-  .pill { height: 48px; }
+  .pill { height: 44px; }
   .label { font-size: 5px; }
-  .value { font-size: 11px; }
+  .value { font-size: 16px; }
+  .pill::before { inset: 11px 8px 4px 8px; }
 }
